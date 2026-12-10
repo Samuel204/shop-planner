@@ -182,6 +182,8 @@
     font-size:0.95rem;
   }
 
+  .year-total-stack b.is-threshold{ color:#C6532F; }
+
 
   .year-total-display svg{
     width:0.9rem;
@@ -2353,6 +2355,7 @@
 
 <script>
 const STORAGE_KEY = 'acquisti-planner-v1';
+const YEAR_TOTAL_THRESHOLD = 1500;
 
 function loadState(){
   try{
@@ -2605,7 +2608,9 @@ function render(){
 
   // Year total across scheduled months
   const yearSum = keys.reduce((s,k)=> s + monthTotal(k), 0);
-  document.getElementById('yearTotal').textContent = fmtEuro(yearSum);
+  const yearTotal = document.getElementById('yearTotal');
+  yearTotal.textContent = fmtEuro(yearSum);
+  yearTotal.classList.toggle('is-threshold', yearSum >= YEAR_TOTAL_THRESHOLD);
 
   // Backlog column
   board.appendChild(buildColumn({
