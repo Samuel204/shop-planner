@@ -1878,6 +1878,507 @@
     color:var(--ink-soft);
     line-height:1.4;
   }
+  /* Card "lista di idee": elenco prodotti */
+  .item-products{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:0.8rem;
+  }
+  .item-product{
+    display:flex;
+    align-items:flex-start;
+    gap:0.7rem;
+  }
+  .item-product-icon{
+    flex-shrink:0;
+    margin-top:0.1rem;
+    color:var(--ink-soft);
+    display:flex;
+  }
+  .item-product-icon svg{ width:1.05rem; height:1.05rem; }
+  .item-product-body{
+    flex:1;
+    min-width:0;
+  }
+  .item-product-title{
+    font-size:0.92rem;
+    font-weight:500;
+    line-height:1.3;
+    color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .item-product-link{
+    display:flex;
+    align-items:center;
+    gap:0.35rem;
+    margin-top:0.15rem;
+    min-width:0;
+    font-size:0.74rem;
+    color:var(--ink-soft);
+    text-decoration:none;
+  }
+  .item-product-link svg{ width:0.85rem; height:0.85rem; flex-shrink:0; }
+  .item-product-link span{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .item-product-link:hover{ color:var(--brass); }
+  .item-products-more{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    padding-left:1.75rem;
+  }
+
+  /* Riga azioni delle liste: linea divisoria + Apri lista + data */
+  .item-row.is-list{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items:center;
+    gap:0.6rem;
+    border-top:1px solid var(--line);
+    padding-top:0.8rem;
+  }
+
+  .item-row.is-list .item-open-list,
+  .item-row.is-list .date-pill{
+    width:100%;
+    min-width:0;
+  }
+
+  .item-open-list{
+    box-sizing:border-box;
+    height:2.25rem;
+    padding:0 0.55rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.35rem;
+    background:var(--paper-2);
+    border:none;
+    border-radius:10px;
+    font-family:'Inter', sans-serif;
+    font-size:0.78rem;
+    font-weight:500;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .15s;
+  }
+
+  .item-open-list span{
+    flex:0 1 auto;
+    text-align:center;
+    white-space:nowrap;
+  }
+
+  .item-open-list:hover{ background:#E1DAC8; }
+  .item-open-list:focus-visible{ outline:2px solid var(--brass-soft); outline-offset:2px; }
+  .item-open-list svg{ width:1rem; height:1rem; flex-shrink:0; color:var(--ink-soft); }
+  .item-open-list svg:last-child{ width:0.85rem; height:0.85rem; }
+
+  .item-row.is-list .date-face{
+    box-sizing:border-box;
+    width:100%;
+    height:2.25rem;
+    padding:0 0.55rem;
+    justify-content:center;
+    gap:0.35rem;
+    font-size:0.78rem;
+  }
+
+  .item-row.is-list .date-chevron{
+    margin-left:0;
+  }
+
+  .item-row.is-list .date-text{
+    flex:0 1 auto;
+  }
+
+  .item-row.is-list .item-open-list,
+  .item-row.is-list .date-pill{
+    width:100%;
+    min-width:0;
+  }
+  .item-row.is-list .date-face{
+    width:100%;
+  }
+
+  .item-open-list{
+    flex:1 1 7rem;
+    display:flex;
+    align-items:center;
+    gap:0.55rem;
+    height:2.4rem;
+    padding:0 0.7rem;
+    background:var(--paper-2);
+    border:none;
+    border-radius:10px;
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    font-weight:500;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .item-open-list:hover{ background:#E1DAC8; }
+  .item-open-list:focus-visible{ outline:2px solid var(--brass-soft); outline-offset:2px; }
+  .item-open-list svg{ width:1.05rem; height:1.05rem; flex-shrink:0; color:var(--ink-soft); }
+  .item-open-list span{
+    flex:1;
+    text-align:left;
+    white-space:nowrap;
+  }
+  .item-open-list svg:last-child{ width:0.9rem; height:0.9rem; }
+
+  .item-row.is-list.is-backlog{
+    grid-template-columns:minmax(0, 1fr) auto;
+  }
+
+  .item-row.is-list.is-backlog .date-pill{
+    display:none;
+  }
+
+  /* ============ IDEAS MODAL (solo "In sospeso") ============ */
+  .ideas-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(31,42,36,0.3);
+    z-index:60;
+    backdrop-filter:blur(2px);
+  }
+  .ideas-overlay.open{ display:block; }
+
+  .ideas-modal{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%) scale(0.95);
+    opacity:0;
+    width:90%;
+    max-width:420px;
+    max-height:90vh;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:0 16px 56px rgba(31,42,36,0.2);
+    z-index:70;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .ideas-modal.open{
+    transform:translate(-50%, -50%) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .ideas-header{
+    padding:1.5rem 1.5rem 1.2rem;
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+  }
+  .ideas-header-top{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .ideas-header-icon{
+    width:1.5rem;
+    height:1.5rem;
+    border-radius:50%;
+    background:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .ideas-header-icon svg{
+    width:0.7rem;
+    height:0.7rem;
+    stroke:var(--card);
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .ideas-title{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.1;
+    margin:0;
+    color:var(--ink);
+    flex:1;
+    min-width:0;
+  }
+  .ideas-count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:0.35rem 0.8rem;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .ideas-close{
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--ink-soft);
+    font-size:1.5rem;
+    line-height:1;
+    padding:0.2rem 0.45rem;
+    border-radius:6px;
+    flex-shrink:0;
+    transition:color .15s, background .15s;
+  }
+  .ideas-close:hover{ color:var(--ink); background:var(--paper-2); }
+
+  .ideas-subtitle{
+    margin:0.9rem 0 0 2.1rem;
+    font-size:0.88rem;
+    line-height:1.55;
+    color:var(--ink-soft);
+  }
+
+  .ideas-body{
+    flex:1;
+    overflow-y:auto;
+    padding:1.2rem 1.5rem 1.3rem;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+  }
+
+  .ideas-section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .ideas-section-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .ideas-section-hint{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  /* Titolo principale della lista */
+  .ideas-listtitle{
+    display:flex;
+    flex-direction:column;
+    gap:0.45rem;
+  }
+  .ideas-listtitle .ideas-input{
+    flex:none;
+    width:100%;
+    height:2.15rem;
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    font-weight:400;
+  }
+  .ideas-listtitle .ideas-input::placeholder{
+    font-style:italic;
+    font-weight:400;
+  }
+
+  .ideas-list{
+    display:flex;
+    flex-direction:column;
+    gap:0.9rem;
+  }
+
+  .ideas-row{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:1rem 1rem 1.1rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.7rem;
+  }
+  .ideas-row-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .ideas-row-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .ideas-row-delete{
+    background:none;
+    border:none;
+    padding:0.25rem;
+    border-radius:8px;
+    color:var(--ink-soft);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:color .15s, background .15s;
+  }
+  .ideas-row-delete svg{ width:1.15rem; height:1.15rem; }
+  .ideas-row-delete:hover:not(:disabled){ color:var(--full); background:rgba(156,74,46,0.08); }
+  .ideas-row-delete:disabled{ opacity:0.35; cursor:not-allowed; }
+
+  .ideas-field{
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+  }
+  .ideas-field-icon{
+    width:1.3rem;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink-soft);
+  }
+  .ideas-field-icon svg{ width:1.15rem; height:1.15rem; }
+  .ideas-input{
+    flex:1;
+    min-width:0;
+    height:2.15rem;
+    padding:0.45rem 0.55rem;
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:5px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .ideas-input::placeholder{ color:var(--ink-soft); opacity:0.6; }
+  .ideas-input:focus{
+    outline:none;
+    border-color:var(--brass-soft);
+    box-shadow:0 0 0 2px rgba(199,154,82,0.25);
+  }
+  .ideas-input.is-invalid{ border-color:var(--full); }
+
+  .ideas-add{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.6rem;
+    width:100%;
+    padding:0.55rem;
+    background:none;
+    border:1px dashed var(--ink-soft);
+    border-radius:6px;
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .ideas-add svg{ width:1.1rem; height:1.1rem; }
+  .ideas-add:hover{
+    border-color:var(--brass);
+    color:var(--brass);
+    background:rgba(169,119,47,0.05);
+  }
+  .ideas-add[hidden]{ display:none; }
+
+  .ideas-note{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+  .ideas-note svg{
+    width:1.15rem;
+    height:1.15rem;
+    flex-shrink:0;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .ideas-footer{
+    border-top:1px solid var(--line);
+    padding:1.1rem 1.5rem 1.4rem;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+  }
+  .ideas-actions{
+    display:flex;
+    gap:0.8rem;
+  }
+  .ideas-cancel{
+    flex:1;
+    border-radius:6px;
+    padding:0.55rem;
+    border:1px solid var(--line);
+    background:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .ideas-cancel:hover{ border-color:var(--ink-soft); background:var(--paper-2); }
+  .ideas-save{
+    flex:2;
+    padding:0.55rem;
+    border-radius:6px;
+    border:1px solid var(--ink);
+    background:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    color:var(--card);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.55rem;
+    transition:opacity .15s;
+  }
+  .ideas-save svg{
+    width:0.85rem;
+    height:0.85rem;
+    stroke:var(--card);
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .ideas-save:hover{ opacity:0.88; }
+
+  @media (max-width: 640px){
+    .ideas-header{ padding:1.2rem 1.1rem 1rem; }
+    .ideas-title{ font-size:1.05rem; }
+    .ideas-subtitle{ margin-left:0; }
+    .ideas-body{ padding:1rem 1.1rem; }
+    .ideas-footer{ padding:1rem 1.1rem 1.2rem; }
+  }
 
   /* ============ BREAKPOINT: max-width 640px ============ */
   @media (max-width: 640px){
@@ -2173,6 +2674,55 @@
     </div>
   </div>
 </aside>
+
+<!-- ============ IDEAS MODAL (solo "In sospeso") ============ -->
+<div id="ideasOverlay" class="ideas-overlay"></div>
+<div id="ideasModal" class="ideas-modal" role="dialog" aria-modal="true" aria-labelledby="ideasTitle">
+  <div class="ideas-header">
+    <div class="ideas-header-top">
+      <div class="ideas-header-icon">
+        <svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      </div>
+      <h2 class="ideas-title" id="ideasTitle">Idee in sospeso</h2>
+      <span class="ideas-count" id="ideasCount">1 prodotto</span>
+      <button class="ideas-close" id="ideasClose" aria-label="Chiudi">×</button>
+    </div>
+  </div>
+
+  <div class="ideas-body">
+    <div class="ideas-listtitle">
+      <label class="ideas-section-label" for="ideasListTitle">Titolo della lista</label>
+      <input id="ideasListTitle" class="ideas-input" type="text" placeholder="Es. Regali di Natale" autocomplete="off">
+    </div>
+
+    <div class="ideas-section-head">
+      <span class="ideas-section-label">La tua lista dei desideri</span>
+      <span class="ideas-section-hint">Titolo e link, nient’altro.</span>
+    </div>
+
+    <div class="ideas-list" id="ideasList"></div>
+
+    <button type="button" class="ideas-add" id="ideasAddBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Aggiungi un prodotto
+    </button>
+
+    <div class="ideas-note">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Le idee restano in sospeso e non incidono sul totale delle rate.</span>
+    </div>
+  </div>
+
+  <div class="ideas-footer">
+    <div class="ideas-actions">
+      <button type="button" class="ideas-cancel" id="ideasCancelBtn">Annulla</button>
+      <button type="button" class="ideas-save" id="ideasSaveBtn">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span id="ideasSaveLabel">Salva idee</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 
 <header>
@@ -2715,7 +3265,10 @@ function buildColumn({key, isBacklog, title, indexLabel}){
     btn.title = full ? 'Mese pieno' : 'Aggiungi un elemento';
     btn.setAttribute('aria-label', full ? 'Mese pieno' : 'Aggiungi un elemento');
     btn.disabled = full;
-    btn.onclick = () => { openAddSidebar(key); };
+    btn.onclick = () => {
+      if(isBacklog) openIdeasModal();
+      else openAddSidebar(key);
+    };
     titleRow.appendChild(btn);
   }
 
@@ -2778,6 +3331,10 @@ const ICON_CHEVRON = `<svg ${SVG_ATTR}><polyline points="6 9 12 15 18 9"/></svg>
 const ICON_MORE = `<svg ${SVG_ATTR}><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg>`;
 const ICON_EDIT = `<svg ${SVG_ATTR}><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
 const ICON_CHECK = `<svg ${SVG_ATTR} stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>`;
+const ICON_TAG = `<svg ${SVG_ATTR}><path d="M20.59 13.41l-7.18 7.18a2 2 0 0 1-2.82 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.3"/></svg>`;
+const ICON_LIST = `<svg ${SVG_ATTR}><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`;
+const ICON_CHEVRON_RIGHT = `<svg ${SVG_ATTR}><polyline points="9 6 15 12 9 18"/></svg>`;
+
 
 function closeItemMenus(){
   document.querySelectorAll('.item-menu.open').forEach(m => {
@@ -2849,7 +3406,8 @@ function buildItemCard(it, currentKey){
   editOpt.onclick = (e) => {
     e.stopPropagation();
     closeItemMenus();
-    openAddSidebar(it.month, it);
+    if(it.month === 'backlog' || Array.isArray(it.products)) openIdeasModal(it);
+    else openAddSidebar(it.month, it);
   };
 
   const deleteOpt = document.createElement('button');
@@ -2885,10 +3443,63 @@ function buildItemCard(it, currentKey){
     card.appendChild(badge);
   }
 
+  // Lista di idee: più prodotti raccolti in una sola card
+  const products = (Array.isArray(it.products) && (it.products.length > 1 || it.listTitle)) ? it.products : null;
+
   const title = document.createElement('p');
   title.className = 'item-title';
-  title.textContent = it.title;
+  title.textContent = products ? (it.listTitle || products.length + ' prodotti') : it.title;
   card.appendChild(title);
+
+  if(products){
+    const MAX_SHOWN = 4;
+    const ul = document.createElement('ul');
+    ul.className = 'item-products';
+
+    products.slice(0, MAX_SHOWN).forEach(p => {
+      const li = document.createElement('li');
+      li.className = 'item-product';
+
+      const icon = document.createElement('span');
+      icon.className = 'item-product-icon';
+      icon.innerHTML = ICON_TAG;
+
+      const body = document.createElement('div');
+      body.className = 'item-product-body';
+
+      const pTitle = document.createElement('div');
+      pTitle.className = 'item-product-title';
+      pTitle.textContent = p.title;
+      body.appendChild(pTitle);
+
+      if(p.url){
+        const a = document.createElement('a');
+        a.className = 'item-product-link';
+        a.href = p.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.title = p.url;
+        a.innerHTML = IDEAS_ICON_LINK;
+        const txt = document.createElement('span');
+        txt.textContent = p.url;
+        a.appendChild(txt);
+        a.onclick = (e) => e.stopPropagation();
+        body.appendChild(a);
+      }
+
+      li.append(icon, body);
+      ul.appendChild(li);
+    });
+
+    if(products.length > MAX_SHOWN){
+      const more = document.createElement('li');
+      more.className = 'item-products-more';
+      more.textContent = '+' + (products.length - MAX_SHOWN) + ' altri prodotti';
+      ul.appendChild(more);
+    }
+
+    card.appendChild(ul);
+  }
 
   if(it.price || it.service){
     const priceRow = document.createElement('div');
@@ -2910,7 +3521,7 @@ function buildItemCard(it, currentKey){
     card.appendChild(priceRow);
   }
 
-  if(it.url){
+  if(it.url && !products){
     const link = document.createElement('a');
     link.className = 'item-link';
     link.href = it.url;
@@ -2922,6 +3533,21 @@ function buildItemCard(it, currentKey){
 
   const row = document.createElement('div');
   row.className = 'item-row';
+
+  if(products){
+    row.classList.add('is-list');
+
+    if(currentKey === 'backlog'){
+      row.classList.add('is-backlog');
+    }
+
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'item-open-list';
+    openBtn.innerHTML = ICON_LIST + '<span>Apri lista</span>' + ICON_CHEVRON_RIGHT;
+    openBtn.onclick = (e) => { e.stopPropagation(); openIdeasModal(it); };
+    row.appendChild(openBtn);
+  }
 
   const dateGroup = document.createElement('div');
   dateGroup.className = 'date-group date-pill';
@@ -3194,7 +3820,9 @@ document.getElementById('mpNext').addEventListener('click', () => goToPage(mobil
 document.getElementById('navIdee').addEventListener('click', () => goToPage(0));
 document.getElementById('navOggi').addEventListener('click', () => goToPage(1));
 document.getElementById('navAdd').addEventListener('click', () => {
-  openAddSidebar(pageKeyForIndex(mobilePageIndex));
+  const key = pageKeyForIndex(mobilePageIndex);
+  if(key === 'backlog') openIdeasModal();
+  else openAddSidebar(key);
 });
 
 // Swipe orizzontale per cambiare mese su mobile
@@ -3485,6 +4113,231 @@ document.getElementById('sbRates').addEventListener('input', updateRatesUI);
 document.getElementById('addSidebar').addEventListener('keydown', e => {
   if(e.key === 'Escape') closeAddSidebar();
   if(e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'SELECT') saveSidebarItem();
+});
+
+// ============ IDEAS MODAL (solo "In sospeso") ============
+let ideasEditId = null; // id dell'idea in modifica (null = nuove idee)
+
+const IDEAS_ICON_PENCIL = `<svg ${SVG_ATTR}><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+const IDEAS_ICON_LINK = `<svg ${SVG_ATTR}><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+
+function ideasRows(){
+  return Array.from(document.querySelectorAll('#ideasList .ideas-row'));
+}
+
+// Aggiorna numerazione, badge "N prodotti" e stato dei cestini
+function refreshIdeasUI(){
+  const rows = ideasRows();
+  rows.forEach((row, i) => {
+    row.querySelector('.ideas-row-label').textContent = 'Prodotto ' + String(i + 1).padStart(2, '0');
+    row.querySelector('.ideas-row-delete').disabled = rows.length === 1;
+  });
+  document.getElementById('ideasCount').textContent = rows.length + (rows.length === 1 ? ' prodotto' : ' prodotti');
+}
+
+function buildIdeaRow(values){
+  const row = document.createElement('div');
+  row.className = 'ideas-row';
+
+  const head = document.createElement('div');
+  head.className = 'ideas-row-head';
+  const label = document.createElement('span');
+  label.className = 'ideas-row-label';
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'ideas-row-delete';
+  del.title = 'Rimuovi prodotto';
+  del.setAttribute('aria-label', 'Rimuovi prodotto');
+  del.innerHTML = ICON_TRASH;
+  del.onclick = () => {
+    if(ideasRows().length <= 1) return;
+    row.remove();
+    refreshIdeasUI();
+  };
+  head.append(label, del);
+
+  const titleField = document.createElement('div');
+  titleField.className = 'ideas-field';
+  const titleIcon = document.createElement('span');
+  titleIcon.className = 'ideas-field-icon';
+  titleIcon.innerHTML = IDEAS_ICON_PENCIL;
+  const titleInput = document.createElement('input');
+  titleInput.className = 'ideas-input ideas-title-input';
+  titleInput.type = 'text';
+  titleInput.placeholder = 'Titolo del prodotto';
+  titleInput.autocomplete = 'off';
+  titleInput.value = (values && values.title) || '';
+  titleField.append(titleIcon, titleInput);
+
+  const urlField = document.createElement('div');
+  urlField.className = 'ideas-field';
+  const urlIcon = document.createElement('span');
+  urlIcon.className = 'ideas-field-icon';
+  urlIcon.innerHTML = IDEAS_ICON_LINK;
+  const urlInput = document.createElement('input');
+  urlInput.className = 'ideas-input ideas-url-input';
+  urlInput.type = 'url';
+  urlInput.placeholder = 'https://';
+  urlInput.autocomplete = 'off';
+  urlInput.value = (values && values.url) || '';
+  urlField.append(urlIcon, urlInput);
+
+  // Invio: titolo -> link -> prodotto successivo (o salva se è l'ultimo)
+  titleInput.addEventListener('keydown', e => {
+    if(e.key === 'Enter'){ e.preventDefault(); urlInput.focus(); }
+  });
+  urlInput.addEventListener('keydown', e => {
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    const next = row.nextElementSibling;
+    if(next) next.querySelector('.ideas-title-input').focus();
+    else saveIdeas();
+  });
+
+  row.append(head, titleField, urlField);
+  return row;
+}
+
+function addIdeaRow(values, focus){
+  const row = buildIdeaRow(values);
+  document.getElementById('ideasList').appendChild(row);
+  refreshIdeasUI();
+  if(focus){
+    row.scrollIntoView({ block:'nearest', behavior:'smooth' });
+    row.querySelector('.ideas-title-input').focus();
+  }
+  return row;
+}
+
+function openIdeasModal(item){
+  ideasEditId = item ? item.id : null;
+
+  document.getElementById('ideasTitle').textContent = 'Idee in sospeso';
+  document.getElementById('ideasSaveLabel').textContent = item ? 'Salva modifiche' : 'Salva idee';
+  document.getElementById('ideasAddBtn').hidden = false;
+  document.getElementById('ideasListTitle').value = (item && item.listTitle) || '';
+
+  const list = document.getElementById('ideasList');
+  list.innerHTML = '';
+
+  if(item){
+    const products = (Array.isArray(item.products) && item.products.length)
+            ? item.products
+            : [{ title:item.title, url:item.url }];
+    products.forEach(p => addIdeaRow({ title:p.title, url:p.url }, false));
+  } else {
+    addIdeaRow(null, false);
+  }
+
+  document.getElementById('ideasOverlay').classList.add('open');
+  document.getElementById('ideasModal').classList.add('open');
+  setTimeout(() => {
+    const first = document.getElementById('ideasListTitle');
+    if(first) first.focus();
+  }, 250);
+}
+
+function closeIdeasModal(){
+  document.getElementById('ideasOverlay').classList.remove('open');
+  document.getElementById('ideasModal').classList.remove('open');
+  ideasEditId = null;
+}
+
+function normalizeIdeaUrl(raw){
+  const v = (raw || '').trim();
+  if(!v) return null;
+  return /^https?:\/\//i.test(v) ? v : 'https://' + v;
+}
+
+function flagInvalid(input){
+  input.classList.add('is-invalid');
+  input.focus();
+  setTimeout(() => input.classList.remove('is-invalid'), 1400);
+}
+
+function saveIdeas(){
+  const listTitleEl = document.getElementById('ideasListTitle');
+  const listTitle = listTitleEl.value.trim();
+
+  const entries = ideasRows().map(row => ({
+    titleEl: row.querySelector('.ideas-title-input'),
+    title: row.querySelector('.ideas-title-input').value.trim(),
+    url: normalizeIdeaUrl(row.querySelector('.ideas-url-input').value)
+  }));
+
+  // Righe completamente vuote: ignorate. Righe con solo il link: titolo obbligatorio.
+  const filled = entries.filter(e => e.title || e.url);
+  if(filled.length === 0){
+    flagInvalid(entries[0].titleEl);
+    return;
+  }
+  const missingTitle = filled.find(e => !e.title);
+  if(missingTitle){
+    flagInvalid(missingTitle.titleEl);
+    return;
+  }
+  // Più prodotti = lista: serve il titolo principale
+  if(filled.length > 1 && !listTitle){
+    flagInvalid(listTitleEl);
+    return;
+  }
+
+  const products = filled.map(e => ({ title:e.title, url:e.url }));
+  const isGroup = products.length > 1 || !!listTitle;
+  const mainTitle = listTitle || products[0].title;
+
+  if(ideasEditId){
+    const editing = state.items.find(x => x.id === ideasEditId);
+    if(editing){
+      editing.title = mainTitle;
+      editing.url = isGroup ? null : products[0].url;
+      if(isGroup){
+        editing.products = products;
+        if(listTitle) editing.listTitle = listTitle;
+        else delete editing.listTitle;
+      } else {
+        delete editing.products;
+        delete editing.listTitle;
+      }
+    }
+  } else {
+    const newItem = {
+      id: 'it_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+      title: mainTitle,
+      price: null,
+      service: null,
+      day: null,
+      url: isGroup ? null : products[0].url,
+      month: 'backlog',
+      purchased: false,
+      private: false,
+      createdAt: Date.now()
+    };
+    if(isGroup){
+      newItem.products = products;
+      if(listTitle) newItem.listTitle = listTitle;
+    }
+    state.items.unshift(newItem);
+  }
+
+  saveState();
+  closeIdeasModal();
+  render();
+}
+
+document.getElementById('ideasAddBtn').addEventListener('click', () => addIdeaRow(null, true));
+document.getElementById('ideasOverlay').addEventListener('click', closeIdeasModal);
+document.getElementById('ideasClose').addEventListener('click', closeIdeasModal);
+document.getElementById('ideasCancelBtn').addEventListener('click', closeIdeasModal);
+document.getElementById('ideasSaveBtn').addEventListener('click', saveIdeas);
+document.getElementById('ideasListTitle').addEventListener('keydown', e => {
+  if(e.key !== 'Enter') return;
+  e.preventDefault();
+  const first = document.querySelector('#ideasList .ideas-title-input');
+  if(first) first.focus();
+});
+document.getElementById('ideasModal').addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeIdeasModal();
 });
 
 // ============ SETTINGS MODAL (NEW) ============
