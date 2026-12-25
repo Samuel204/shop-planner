@@ -3483,7 +3483,7 @@ function buildItemCard(it, currentKey){
         a.title = p.url;
         a.innerHTML = IDEAS_ICON_LINK;
         const txt = document.createElement('span');
-        txt.textContent = p.url;
+        txt.textContent = 'view link';
         a.appendChild(txt);
         a.onclick = (e) => e.stopPropagation();
         body.appendChild(a);
